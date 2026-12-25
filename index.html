@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selamat Natal, Sayang</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at top, #1d3557, #070b1a);
+    font-family: Georgia, serif; overflow-x: hidden; padding: 20px;
+  }
+  .kartu {
+    position: relative; z-index: 1; width: 100%; max-width: 380px; text-align: center;
+    background: #fff8ee; color: #3b2a2a; border-radius: 20px; padding: 30px 24px;
+    border: 6px double #b23a48; box-shadow: 0 20px 60px rgba(0,0,0,.5);
+  }
+  h1 { color: #b23a48; font-size: 2rem; margin: 10px 0; }
+  .pohon { width: 160px; }
+  .lampu { animation: kedip 1s infinite alternate; }
+  .lampu:nth-of-type(even) { animation-delay: .5s; }
+  @keyframes kedip { from { opacity: 1; } to { opacity: .25; } }
+  button {
+    margin-top: 18px; padding: 12px 26px; font-size: 1rem; cursor: pointer;
+    background: #b23a48; color: #fff; border: 0; border-radius: 30px;
+  }
+  button:hover { background: #8f2c38; }
+  #pesan { margin-top: 18px; line-height: 1.7; min-height: 1em; white-space: pre-line; }
+  .jatuh {
+    position: fixed; top: -30px; pointer-events: none; color: #fff;
+    animation: turun linear forwards;
+  }
+  @keyframes turun { to { transform: translateY(110vh) rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div class="kartu">
+  <svg class="pohon" viewBox="0 0 200 230" aria-label="Pohon Natal">
+    <polygon points="100,25 60,90 140,90" fill="#2d6a4f"/>
+    <polygon points="100,60 45,140 155,140" fill="#2d6a4f"/>
+    <polygon points="100,100 28,195 172,195" fill="#2d6a4f"/>
+    <rect x="86" y="195" width="28" height="30" fill="#7f5539"/>
+    <polygon points="100,5 106,20 122,21 110,31 114,47 100,38 86,47 90,31 78,21 94,20" fill="#ffbe0b"/>
+    <circle class="lampu" cx="90" cy="75" r="6" fill="#e63946"/>
+    <circle class="lampu" cx="115" cy="115" r="6" fill="#ffbe0b"/>
+    <circle class="lampu" cx="78" cy="125" r="6" fill="#48cae4"/>
+    <circle class="lampu" cx="65" cy="178" r="6" fill="#ffbe0b"/>
+    <circle class="lampu" cx="105" cy="165" r="6" fill="#e63946"/>
+    <circle class="lampu" cx="140" cy="180" r="6" fill="#48cae4"/>
+  </svg>
+
+  <h1 id="judul"></h1>
+  <button id="tombol">Buka pesanku 💌</button>
+  <p id="pesan"></p>
+</div>
+
+<script>
+  // ====== UBAH BAGIAN INI ======
+  const namaPasangan = "Marselina I Mofu";
+  const namaKamu = "Maurice M Lutruntuhuluy";
+  const isiPesan = `Selamat Natal!
+Di tengah dunia yang riuh oleh sensus dan kesibukan
+(lukas 2:1-3), Kamu adalah tempatku pulang. 
+Selamat Natal, cintaku. Biarlah terang sang juruselamat memenuhi 
+hati kita berdua.`;
+  // =============================
+
+  document.getElementById("judul").textContent = `Selamat Natal, ${namaPasangan}!`;
+
+  function jatuhkan(simbol) {
+    const el = document.createElement("span");
+    el.className = "jatuh";
+    el.textContent = simbol;
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = 10 + Math.random() * 18 + "px";
+    el.style.animationDuration = 4 + Math.random() * 5 + "s";
+    el.addEventListener("animationend", () => el.remove());
+    document.body.appendChild(el);
+  }
+  setInterval(() => jatuhkan("❄"), 200);
+
+  const tombol = document.getElementById("tombol");
+  tombol.addEventListener("click", () => {
+    tombol.style.display = "none";
+    const teks = Array.from(`${isiPesan}\n\nDengan cinta,\n${namaKamu} ❤️`);
+    const target = document.getElementById("pesan");
+    let i = 0;
+    const ketik = setInterval(() => {
+      target.textContent += teks[i++];
+      if (i >= teks.length) clearInterval(ketik);
+    }, 40);
+    for (let n = 0; n < 30; n++) setTimeout(() => jatuhkan("❤️"), n * 100);
+  });
+</script>
+</body>
+</html>
